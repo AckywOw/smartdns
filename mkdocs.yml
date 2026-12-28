@@ -107,6 +107,7 @@ nav:
     - Bootstrap DNS: 'config/bootstrap-dns.md'
     - 后备DNS: 'config/fallback-dns.md'
     - 解析本地主机名: 'config/resolv-dnsmasq-lease.md'
+    - DHCP服务器: 'config/dhcp-server.md'
     - 更多指导: 'config/more.md'
   - 配置选项: 'configuration.md'
   - 编译: 'compile.md'

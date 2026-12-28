@@ -20,15 +20,22 @@ hide:
 | server-https | 上游 HTTPS DNS | 无 | 可重复。<br />https://[host>][:port]/path：服务器 IP:端口（可选）<br />[-spki-pin [sha256-pin]]：TLS 合法性校验 SPKI 值，base64 编码的 sha256 SPKI pin 值<br />[-host-name]：TLS SNI 名称, 名称设置为-，表示停用SNI名称。<br />[-host-ip]: 主机IP地址。<br />[-http-host]：http 协议头主机名<br />[-tls-host-verify]：TLS 证书主机名校验<br /> [-k\|-no-check-certificate]：跳过证书校验<br />[-blacklist-ip]：配置 IP 过滤结果<br />[-whitelist-ip]：仅接受参数中配置的 IP 范围。<br />[-g\|-group [group] ...]：DNS 服务器所属组，比如 office 和 foreign，和 nameserver 配套使用<br />[-e\|-exclude-default-group]：将 DNS 服务器从默认组中排除。<br />[-set-mark]：设置数据包标记so-mark。<br />[-p\|-proxy name]：设置代理服务器。 <br />[-b\|-bootstrap-dns]：标记此服务器为bootstrap服务器。<br />[-fallback]: 设置服务器为后备服务器。<br />[-subnet]：指定服务器使用的edns-client-subnet。<br /> [-tcp-keepalive]: 设置TCP的连接超时时间（毫秒）。<br /> [-subnet-all-query-types]: 当设置ECS时，所有请求都发送ECS。<br />[-interface]：绑定到对应的网口。| server-https https://cloudflare-dns.com/dns-query |
 | server-quic | 上游 DOQ 服务器 | 无 | 可重复。<br />[ip][:port]：服务器 IP:端口（可选)<br />[-spki-pin [sha256-pin]]：TLS 合法性校验 SPKI 值，base64 编码的 sha256 SPKI pin 值<br />[-host-name]：TLS SNI 名称, 名称设置为-，表示停用SNI名称。<br />[-host-ip]: 主机IP地址。<br />[-tls-host-verify]：TLS 证书主机名校验<br /> [-k\|-no-check-certificate]：跳过证书校验<br />[-blacklist-ip]：配置 IP 过滤结果<br />[-whitelist-ip]：仅接受参数中配置的 IP 范围<br />[-g\|-group [group] ...]：DNS 服务器所属组，比如 office 和 foreign，和 nameserver 配套使用<br />[-e\|-exclude-default-group]：将 DNS 服务器从默认组中排除。<br />[-set-mark mark]：设置数据包标记so-mark。<br />[-p\|-proxy name]：设置代理服务器。 <br />[-b\|-bootstrap-dns]：标记此服务器为bootstrap服务器。<br />[-fallback]: 设置服务器为后备服务器。<br />[-subnet]：指定服务器使用的edns-client-subnet。<br /> [-tcp-keepalive]: 设置TCP的连接超时时间（毫秒）。<br /> [-subnet-all-query-types]: 当设置ECS时，所有请求都发送ECS。<br />[-interface]：绑定到对应的网口。<br /> 注意：需要openssl 3.4，否则此选项将不支持，并报错退出。| server-quic 8.8.8.8:853 |
 | server-h3 | 上游 HTTPS DNS | 无 | 可重复。<br />h3://[host>][:port]/path：服务器 IP:端口（可选）<br />[-spki-pin [sha256-pin]]：TLS 合法性校验 SPKI 值，base64 编码的 sha256 SPKI pin 值<br />[-host-name]：TLS SNI 名称, 名称设置为-，表示停用SNI名称。<br />[-host-ip]: 主机IP地址。<br />[-http-host]：http 协议头主机名<br />[-tls-host-verify]：TLS 证书主机名校验<br /> [-k\|-no-check-certificate]：跳过证书校验<br />[-blacklist-ip]：配置 IP 过滤结果<br />[-whitelist-ip]：仅接受参数中配置的 IP 范围。<br />[-g\|-group [group] ...]：DNS 服务器所属组，比如 office 和 foreign，和 nameserver 配套使用<br />[-e\|-exclude-default-group]：将 DNS 服务器从默认组中排除。<br />[-set-mark]：设置数据包标记so-mark。<br />[-p\|-proxy name]：设置代理服务器。 <br />[-b\|-bootstrap-dns]：标记此服务器为bootstrap服务器。<br />[-fallback]: 设置服务器为后备服务器。<br />[-subnet]：指定服务器使用的edns-client-subnet。<br /> [-tcp-keepalive]: 设置TCP的连接超时时间（毫秒）。<br /> [-subnet-all-query-types]: 当设置ECS时，所有请求都发送ECS。<br />[-interface]：绑定到对应的网口。<br /> 注意：需要openssl 3.4，否则此选项将不支持，并报错退出。| server-h3 h3://cloudflare-dns.com/dns-query |
+| server-http3 | 上游 HTTP/3 DNS | 无 | `server-h3` 的别名，参数与 `server-h3` 相同。 | server-http3 h3://cloudflare-dns.com/dns-query |
 | bind | DNS 监听端口号  | [::]:53 | 可绑定多个端口。<br />IP:PORT@DEVICE: 服务器 IP:端口号@设备名<br />[-group]: 请求时使用的 DNS 服务器组<br />[-no-rule-addr]：跳过 address 规则<br />[-no-rule-nameserver]：跳过 Nameserver 规则<br />[-no-rule-ipset]：跳过 ipset 和 nftset 规则<br />[-no-rule-soa]：跳过 SOA(#) 规则<br />[-no-dualstack-selection]：停用双栈测速<br />[-no-speed-check]：停用测速<br />[-no-cache]：停止缓存 <br />[-force-aaaa-soa]: 禁用IPV6查询 <br />[-force-https-soa]: 禁用HTTPS记录查询 <br />[-no-serve-expired]: 禁用过期缓存 <br />[-ipset]: 设置IPSet，参考ipset选项 <br />[-nftset]: 设置nftset，参考nftset选项| bind :53@eth0 |
 | bind-tcp | DNS TCP 监听端口号 | [::]:53 | 可绑定多个端口。<br />IP:PORT@DEVICE: 服务器 IP:端口号@设备名<br />[-group]: 请求时使用的 DNS 服务器组<br />[-no-rule-addr]：跳过 address 规则<br />[-no-rule-nameserver]：跳过 nameserver 规则<br />[-no-rule-ipset]：跳过 ipset 和 nftset 规则。<br />[-no-rule-soa]：跳过 SOA(#) 规则<br />[-no-dualstack-selection]：停用双栈测速<br />[-no-speed-check]：停用测速<br />[-no-cache]：停止缓存 <br />[-force-aaaa-soa]: 禁用IPV6查询 <br />[-force-https-soa]: 禁用HTTPS记录查询 <br />[-no-serve-expired]: 禁用过期缓存 <br />[-ipset]: 设置IPSet，参考ipset选项 <br />[-nftset]: 设置nftset，参考nftset选项 | bind-tcp :53 |
 | bind-tls | DNS Over TLS 监听端口号 | [::]:853 | 可绑定多个端口。<br />IP:PORT@DEVICE: 服务器 IP:端口号@设备名<br />[-group]: 请求时使用的 DNS 服务器组<br />[-no-rule-addr]：跳过 address 规则<br />[-no-rule-nameserver]：跳过 nameserver 规则<br />[-no-rule-ipset]：跳过 ipset 和 nftset 规则。<br />[-no-rule-soa]：跳过 SOA(#) 规则<br />[-no-dualstack-selection]：停用双栈测速<br />[-no-speed-check]：停用测速<br />[-no-cache]：停止缓存 <br />[-force-aaaa-soa]: 禁用IPV6查询 <br />[-force-https-soa]: 禁用HTTPS记录查询 <br />[-no-serve-expired]: 禁用过期缓存 <br />[-ipset]: 设置IPSet，参考ipset选项 <br />[-nftset]: 设置nftset，参考nftset选项| bind-tls :853 |
 | bind-https | DNS Over HTTPS 监听端口号 | [::]:853 | 可绑定多个端口。<br />IP:PORT@DEVICE: 服务器 IP:端口号@设备名<br />[-group]: 请求时使用的 DNS 服务器组<br />[-no-rule-addr]：跳过 address 规则<br />[-no-rule-nameserver]：跳过 nameserver 规则<br />[-no-rule-ipset]：跳过 ipset 和 nftset 规则。<br />[-no-rule-soa]：跳过 SOA(#) 规则<br />[-no-dualstack-selection]：停用双栈测速<br />[-no-speed-check]：停用测速<br />[-no-cache]：停止缓存 <br />[-force-aaaa-soa]: 禁用IPV6查询 <br />[-force-https-soa]: 禁用HTTPS记录查询 <br />[-no-serve-expired]: 禁用过期缓存 <br />[-ipset]: 设置IPSet，参考ipset选项 <br />[-nftset]: 设置nftset，参考nftset选项| bind-https :853 |
 | bind-cert-file | SSL证书文件路径 | smartdns-cert.pem | 合法路径字符串 | bind-cert-file cert.pem |
+| bind-cert-root-key-file | SSL根证书私钥文件路径 | 无 | 合法路径字符串，用于自动签发服务端证书的根证书私钥。 | bind-cert-root-key-file root-key.pem |
+| bind-cert-generate | 自动生成SSL证书 | auto | [yes\|no\|auto]：当未指定证书或证书不存在时是否自动生成自签名证书。 | bind-cert-generate yes |
+| bind-cert-san | SSL证书SAN扩展 | 无 | 为自动生成的证书指定 Subject Alternative Name（支持 IP 或域名）。 | bind-cert-san DNS:example.com,IP:192.168.1.1 |
+| bind-cert-validity-days | SSL证书有效天数 | 365 | 范围 0-9999，自动生成证书的有效期（天）。 | bind-cert-validity-days 3650 |
 | bind-cert-key-file | SSL证书KEY文件路径 | smartdns-key.pem | 合法路径字符串 | bind-cert-key-file key.pem |
 | bind-cert-key-pass | SSL证书KEY文件密码 | 无 | 字符串 | bind-cert-key-pass password |
 | server-name | DNS 服务器名称 | 操作系统主机名 / smartdns | 符合主机名规格的字符串 | server-name smartdns |
 | cache-size | 域名结果缓存个数 | 自动，根据系统内存自动调整大小 | 大于等于 0 的数字 | cache-size 512 |
+| cache-mem-size | 缓存最大内存大小 | 自动 | 限制缓存占用的最大内存（支持字节或 `k`/`m`/`g` 单位）。 | cache-mem-size 64m |
+| data-dir | 数据目录 | /var/lib/smartdns | 合法路径字符串，用于存放缓存、租约等持久化数据文件。 | data-dir /var/lib/smartdns |
 | cache-persist | 是否持久化缓存 | 自动。<br />当 cache-file 所在的位置有超过 128 MB 的可用空间时启用，否则禁用。 | [yes\|no] | cache-persist yes |
 | cache-file | 缓存持久化文件路径 | /var/cache/<br />smartdns.cache | 合法路径字符串 | cache-file /tmp/smartdns.cache |
 | cache-checkpoint-time | 缓存持久化时间 | 24小时 |秒， 0 或 大于120的数字, 0表示禁用周期持久化， 其他值表示定期持久化的时间。 | cache-checkpoint-time 0
@@ -66,6 +73,7 @@ hide:
 | address | 指定域名 IP 地址 | 无 | address [/[*\|-.]domain/][ip1[,ip2,...]\|-\|-4\|-6\|#\|#4\|#6] <br />- 表示忽略此规则 <br /># 表示返回 SOA <br />4 表示 IPv4 <br />6 表示 IPv6 <br /> * 开头表示通配<br />- 开头表示主域名<br /> `*` 和 `-` 只能在域名开头，其他位置不生效。<br />不指定域名表示对所有域名生效。| address /www.example.com/1.2.3.4<br />address /www.example.com/::1 <br />address /example.com/1.2.3.4,5.6.7.8 <br /> address /\*-a.example.com/ <br /> address /\*.example.com/ <br > address /-.example.com/ <br /> address #6 <br /> address -6|
 | cname | 指定域名别名 | 无 | cname /domain/target <br />- 表示忽略此规则 <br />指定对应域名的cname | cname /www.example.com/cdn.example.com |
 | srv-record | 指定SRV记录 | 无 | srv-record /domain/[target][,port][,priority][,weight] | srv-record /_vlmcs._tcp/example.com,1688,1,1|
+| txt-record | 指定TXT记录 | 无 | txt-record /domain/text，为指定域名返回自定义 TXT 记录。 | txt-record /example.com/v=spf1 -all |
 | https-record | 指定HTTPS记录 | 无 | https-record /domain/[target=][,port=][,priority=][,ech=][,ipv4hint=][,ipv6hint=][,alpn=][,noipv4hint][,noipv6hint][#][-]:<br />[target]: target参数<br />[port]: port参数<br />[priority]: priority参数<br />[ech]: ECH参数<br />[alpn]: alph参数<br />[ipv4hint]: IPV4地址<br />[ipv6hint]: IPV6地址<br />[noipv4hint]:过滤IPV4地址<br />[noipv6hint]: 过滤IPV6地址 <br/> # 表示返回SOA<br /> - 表示忽略规则| https-record /example.com/ech="aaa"<br /> https-record /example.com/alpn="h2,http/1.1"<br />https-record noipv4hint,noipv6hint<br /> https-record # <br /> https-record /example.com/-|
 | ddns-domain | 指定DDNS域名 | 无 | ddns-domain doamin.com, 用于将指定的域名解析为smartdns所在主机IP地址。| ddns-domain example.com
 | local-domain | 指定本地域名 | 无 | local-domain doamin.com, 用于本地域名，smartdns会将指定域名追加到本地主机名后面。| local-domain example.com
@@ -96,6 +104,9 @@ hide:
 | force-qtype-SOA | 强制指定 qtype 返回 SOA | qtype id | [-,][qtypeid\|idstart-idend\|...] <br />`-`前缀表示清除对应的类型| force-qtype-SOA 65 28 128-256 <br />force-qtype-SOA - <br />force-qtype-SOA -,23,24
 | prefetch-domain | 域名预先获取功能 | no | [yes\|no] | prefetch-domain yes |
 | dnsmasq-lease-file | 支持读取dnsmasq dhcp文件解析本地主机名功能 | 无 | dnsmasq dhcp lease文件路径 | dnsmasq-lease-file /var/lib/misc/dnsmasq.leases |
+| resolv-hostname | 解析本机主机名 | yes | [yes\|no]：是否解析 `/etc/hosts` 或本机主机名。 | resolv-hostname yes |
+| resolv-file | 上游resolv.conf文件路径 | 无 | 指定用于读取上游 DNS 服务器的 `resolv.conf` 文件路径。 | resolv-file /etc/resolv.conf |
+| local-ptr-enable | 启用本地PTR反向解析 | yes | [yes\|no]：是否启用本地 PTR 反向解析。 | local-ptr-enable yes |
 | serve-expired | 过期缓存服务功能 | yes | [yes\|no]，开启此功能后，如果有请求时尝试回应 TTL 为 0 的过期记录，并发查询记录，以避免查询等待 |
 | serve-expired-ttl | 过期缓存服务最长超时时间 | 86400 | 秒，0 表示停用超时，大于 0 表示指定的超时的秒数 | serve-expired-ttl 604800 |
 | serve-expired-reply-ttl | 回应的过期缓存 TTL | 3 | 秒， 过期缓存记录回复的TTL时间，大于 0 表示指定的超时的秒数 | serve-expired-reply-ttl 3 |
@@ -123,6 +134,41 @@ hide:
 | smartdns-ui.enable-cors | 启用跨源资源共享 | no | [yes\|no]: 是否开启跨资源共享，当web页面和http服务分离时使用。| smartdns-ui.enable-cors no|
 | smartdns-ui.user | WebUI登陆用户 | admin | 登录用户名 | smartdns-ui.user admin|
 | smartdns-ui.password | WebUI默认密码 | password| 默认密码，登录后可在设置页面修改。| smartdns-ui.password password|
+
+## DHCP插件配置项
+
+| 键名 | 功能说明 | 默认值 | 可用值/要求 | 举例 |
+| :--- | :--- | :--- | :--- | :--- |
+| plugin dhcp_server.so | 启用DHCP插件 | 无 | 详见`plugin`参数，指定后会加载DHCP服务器插件<br />注意：静态编译的smartdns程序不支持加载插件，如要使用此功能，请使用动态链接库版本。 | plugin dhcp_server.so |
+| dhcp_server.enable | 启用DHCP服务器 | no | [yes\|no]：是否启用DHCP服务器。 | dhcp_server.enable yes |
+| dhcp_server.interface | 监听网络接口 | 无（必填） | 指定提供DHCP服务的网络接口名称。 | dhcp_server.interface br-lan |
+| dhcp_server.lease-time | 租约时间 | 3600 | 租约时间，单位为秒，最小值为120秒。 | dhcp_server.lease-time 43200 |
+| dhcp_server.lease-file | 租约文件路径 | /var/lib/smartdns/dhcp.leases | 必须为绝对路径，用于保存DHCP租约记录。 | dhcp_server.lease-file /var/lib/smartdns/dhcp.leases |
+| dhcp_server.ipv4.enable | 启用DHCPv4 | yes | [yes\|no]：是否启用IPv4地址分配。 | dhcp_server.ipv4.enable yes |
+| dhcp_server.ipv4.range | IPv4地址池范围 | 无（启用IPv4时必填） | 格式为`起始IP-结束IP`，支持多行或`;`分隔多个范围。 | dhcp_server.ipv4.range 192.168.1.100-192.168.1.249 |
+| dhcp_server.ipv4.subnet | IPv4子网掩码 | 接口当前子网掩码 | 支持点分十进制掩码或`/bits`前缀长度。 | dhcp_server.ipv4.subnet 255.255.255.0 |
+| dhcp_server.ipv4.gateway | IPv4默认网关 | 接口当前IP地址 | 下发给客户端的默认网关地址。 | dhcp_server.ipv4.gateway 192.168.1.1 |
+| dhcp_server.ipv4.dns-server | IPv4 DNS服务器 | 接口当前IP地址 | 多个地址用`,`分隔。 | dhcp_server.ipv4.dns-server 192.168.1.1,192.168.1.2 |
+| dhcp_server.ipv4.domain-name | IPv4域名后缀 | 无 | 下发给客户端的本地域名后缀。 | dhcp_server.ipv4.domain-name lan |
+| dhcp_server.ipv4.domain-search | IPv4域名搜索列表 | 无 | 下发给客户端的域名搜索列表。 | dhcp_server.ipv4.domain-search lan,home.arpa |
+| dhcp_server.ipv4.ntp-server | IPv4 NTP服务器 | 无 | 多个地址用`,`分隔。 | dhcp_server.ipv4.ntp-server 192.168.1.1 |
+| dhcp_server.ipv4.option | 自定义DHCPv4选项 | 无 | 格式为`code,value`（支持`hex:..`、文本、IP地址、字节），支持多行或`;`分隔。 | dhcp_server.ipv4.option 66,192.168.1.10 |
+| dhcp_server.ipv4.static-lease | IPv4静态租约 | 无 | 格式为`mac,address[,name]`，支持多行或`;`分隔，最多1000条。 | dhcp_server.ipv4.static-lease 02:00:00:00:00:01,192.168.1.10,nas |
+| dhcp_server.ipv4.conflict-detect | IPv4地址冲突检测 | yes | [yes\|no]：分配新地址前是否先通过ping检测地址冲突。 | dhcp_server.ipv4.conflict-detect yes |
+| dhcp_server.ipv6.enable | 启用DHCPv6/RA | no | [yes\|no]：是否启用DHCPv6及路由通告（RA）服务。 | dhcp_server.ipv6.enable yes |
+| dhcp_server.ipv6.mode | IPv6分配模式 | 配置`ipv6.range`时为`hybrid`，否则为`ra-stateless` | 可选`slaac`、`ra-stateless`、`managed`、`hybrid`、`pd`，多个模式用`,`分隔。 | dhcp_server.ipv6.mode managed,slaac,pd |
+| dhcp_server.ipv6.range | IPv6接口ID范围 | 根据`hostid-length`生成 | 单条`起始-结束`范围，限制接口ID；`::x-::y`会自动结合接口前缀。 | dhcp_server.ipv6.range ::100-::fff |
+| dhcp_server.ipv6.hostid-length | IPv6接口ID位数 | 12 | 范围12-64位，可用接口ID为`0x100 .. 2^bits-1`。 | dhcp_server.ipv6.hostid-length 12 |
+| dhcp_server.ipv6.prefix | 手动指定IPv6前缀 | 接口当前前缀 | 格式为`prefix/len`（最大`/64`），支持多行或`;`分隔，替代接口前缀。 | dhcp_server.ipv6.prefix fd00::/64 |
+| dhcp_server.ipv6.dns-server | IPv6 DNS服务器 | 接口链路本地地址 | 多个地址用`,`分隔；`::x`会自动应用到每个前缀。 | dhcp_server.ipv6.dns-server ::1 |
+| dhcp_server.ipv6.domain-search | IPv6域名搜索列表 | 无 | 多个域名用`,`分隔。 | dhcp_server.ipv6.domain-search lan |
+| dhcp_server.ipv6.static-lease | IPv6静态租约(MAC) | 无 | 格式为`mac,address[,name]`，支持多行或`;`分隔。 | dhcp_server.ipv6.static-lease 02:00:00:00:00:01,::10,nas |
+| dhcp_server.ipv6.static-lease-duid | IPv6静态租约(DUID) | 无 | 格式为`duid,iaid(十六进制),address[,name]`，支持多行或`;`分隔。 | dhcp_server.ipv6.static-lease-duid 00010001...,1,::10,nas |
+| dhcp_server.ipv6.static-pd | IPv6静态前缀委派 | 无 | 格式为`duid,iaid(十六进制),prefix/len`（`/33`到`/64`），支持多行或`;`分隔。 | dhcp_server.ipv6.static-pd 00010001...,1,2001:db8:1::/60 |
+| dhcp_server.ipv6.pd-prefix-len | 委派前缀长度 | 62 | 范围33-64，指定最长及默认委派的前缀长度。 | dhcp_server.ipv6.pd-prefix-len 62 |
+| dhcp_server.ipv6.ra-mtu | 路由通告MTU | 无 | 范围1280-65535，在RA报文中通告的MTU值。 | dhcp_server.ipv6.ra-mtu 1500 |
+| dhcp_server.ipv6.server-duid | 服务器DUID | 租约文件中的DUID，否则使用接口DUID-LL | 冒号分隔的十六进制字符串。 | dhcp_server.ipv6.server-duid 00:03:00:01:02:00:00:00:00:01 |
+| dhcp_server.ipv6.odhcpd-lease-file | odhcpd租约文件路径 | 无 | 绝对路径，在尚无IPv6租约时自动导入odhcpd租约（支持OpenWrt 23.05至25.12格式）。 | dhcp_server.ipv6.odhcpd-lease-file /tmp/odhcpd.leases |
 
 ## 命令行参数
 

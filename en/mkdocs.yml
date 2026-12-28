@@ -107,6 +107,7 @@ nav:
     - Bootstrap DNS: 'config/bootstrap-dns.md'
     - Fallback DNS: 'config/fallback-dns.md'
     - Resolve Local Hostname: 'config/resolv-dnsmasq-lease.md'
+    - DHCP Server: 'config/dhcp-server.md'
   - Configurations: 'configuration.md'
   - Compile: 'compile.md'
   - FAQ: 'faq.md'
